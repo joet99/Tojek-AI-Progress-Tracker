@@ -1,0 +1,50 @@
+name: Daily AI Progress Tracker Update
+
+on:
+  schedule:
+    # Runs daily at 8:00 AM CST (14:00 UTC)
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-ai-progress-tracker-update
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --upgrade google-genai
+
+      - name: Run daily AI progress tracker updater
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-1.5-flash' }}
+        run: python scripts/update_tracker.py
+
+      - name: Commit and push updated data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data.json; then
+            echo "No changes to data.json; skipping commit."
+          else
+            git add data.json
+            git commit -m "chore: daily AI progress tracker update ($(date -u +%Y-%m-%d))"
+            git push
+          fi

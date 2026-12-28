@@ -1,0 +1,93 @@
+{
+  "lastUpdated": "2026-12-28T14:00:00Z",
+  "sourceNotebook": "https://gemini.google.com/notebook/5ebafb8e-2914-4650-a21e-ef7109d09242",
+  "levels": [
+    {
+      "level": 1,
+      "name": "Chatbots",
+      "subtitle": "Conversational language systems capable of fluent dialogue, drafting, and synthesis",
+      "progress": 100,
+      "status": "Achieved",
+      "latestEvidence": "Multimodal conversational AI with real-time voice, vision, and long-context memory is fully commoditized across consumer and enterprise platforms.",
+      "lastEvidenceDate": "2026-12-20"
+    },
+    {
+      "level": 2,
+      "name": "Reasoners",
+      "subtitle": "Human-level problem solving across math, coding, science, and structured analysis",
+      "progress": 94,
+      "status": "Mature",
+      "latestEvidence": "Frontier reasoning models consistently match or exceed PhD-level and Olympiad benchmarks with test-time compute scaling and verifiable chain-of-thought.",
+      "lastEvidenceDate": "2026-12-24"
+    },
+    {
+      "level": 3,
+      "name": "Agents",
+      "subtitle": "Autonomous multi-step systems that plan, use tools, and execute work over days",
+      "progress": 72,
+      "status": "Active Frontier",
+      "latestEvidence": "Production software-engineering and enterprise workflow agents now autonomously execute multi-hour coding, QA, and browser-driven tasks with human-in-the-loop governance.",
+      "lastEvidenceDate": "2026-12-28"
+    },
+    {
+      "level": 4,
+      "name": "Innovators",
+      "subtitle": "AI systems that originate novel scientific hypotheses, designs, and breakthroughs",
+      "progress": 34,
+      "status": "Emerging",
+      "latestEvidence": "Closed-loop AI co-scientists are accelerating hypothesis generation in materials science, protein design, and mathematical proof search, though independent breakthroughs remain narrow.",
+      "lastEvidenceDate": "2026-12-26"
+    },
+    {
+      "level": 5,
+      "name": "Organizations",
+      "subtitle": "Coordinated AI systems capable of running end-to-end organizational functions",
+      "progress": 14,
+      "status": "Early Research",
+      "latestEvidence": "Early multi-agent enterprise orchestration pilots automate discrete departmental workflows, but autonomous cross-functional governance and long-horizon accountability remain nascent.",
+      "lastEvidenceDate": "2026-12-22"
+    }
+  ],
+  "dailyLog": [
+    {
+      "date": "2026-12-28",
+      "level": 3,
+      "levelName": "Agents",
+      "title": "Long-Horizon Coding & Enterprise Workflow Agents Reach Production Maturity",
+      "summary": "Frontier agentic systems demonstrate sustained multi-hour execution across codebases, issue trackers, and cloud tooling, shifting enterprise focus from prompt engineering to agent governance and observability.",
+      "impact": "Active Frontier Signal",
+      "sourceTitle": "Tojek AI Progress Research Notebook",
+      "sourceUrl": "https://gemini.google.com/notebook/5ebafb8e-2914-4650-a21e-ef7109d09242"
+    },
+    {
+      "date": "2026-12-26",
+      "level": 4,
+      "levelName": "Innovators",
+      "title": "AI Co-Scientist Pipelines Expand Closed-Loop Lab Validation",
+      "summary": "Research groups combine reasoning models with automated experimental verification to propose and rank novel biochemical and materials candidates, shrinking early R&D discovery cycles.",
+      "impact": "Research Milestone",
+      "sourceTitle": "Google DeepMind Research",
+      "sourceUrl": "https://deepmind.google/research/"
+    },
+    {
+      "date": "2026-12-24",
+      "level": 2,
+      "levelName": "Reasoners",
+      "title": "Test-Time Compute Efficiency Lowers Cost of Expert-Level Reasoning",
+      "summary": "Adaptive thinking budgets allow fast, cost-efficient models to reserve deep multi-step reasoning strictly for complex analytical tasks, broadening enterprise deployment of Level 2 capabilities.",
+      "impact": "Cost & Latency Shift",
+      "sourceTitle": "Tojek AI Progress Research Notebook",
+      "sourceUrl": "https://gemini.google.com/notebook/5ebafb8e-2914-4650-a21e-ef7109d09242"
+    },
+    {
+      "date": "2026-12-22",
+      "level": 5,
+      "levelName": "Organizations",
+      "title": "Multi-Agent Orchestration Patterns Emerge for Cross-Team Operations",
+      "summary": "Early enterprise blueprints pair specialized coding, finance, and operations agents under unified audit trails, marking initial groundwork toward Level 5 organizational autonomy.",
+      "impact": "Early Signal",
+      "sourceTitle": "Tojek AI Progress Research Notebook",
+      "sourceUrl": "https://gemini.google.com/notebook/5ebafb8e-2914-4650-a21e-ef7109d09242"
+    }
+  ]
+}

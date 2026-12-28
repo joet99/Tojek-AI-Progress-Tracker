@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tojek AI Progress Tracker — 5-Level AGI Maturity Dashboard</title>
+  <meta name="description" content="Executive intelligence dashboard tracking real-world progress across the 5 Levels of AI Maturity (Chatbots, Reasoners, Agents, Innovators, Organizations), updated daily with grounded milestone evidence." />
+
+  <!-- Open Graph / LinkedIn Featured Preview Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tojek AI Progress Tracker" />
+  <meta property="og:description" content="Daily evidence-backed executive dashboard tracking industry progress across Levels 1–5 of AI capability." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F172A'/%3E%3Crect x='6' y='20' width='4' height='6' rx='1' fill='%2394A3B8'/%3E%3Crect x='11.5' y='16' width='4' height='10' rx='1' fill='%23CBD5E1'/%3E%3Crect x='17' y='11' width='4' height='15' rx='1' fill='%233B82F6'/%3E%3Crect x='22.5' y='6' width='4' height='20' rx='1' fill='%2310B981'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Inter for crisp editorial UI + JetBrains Mono for tabular metrics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            canvas: '#F7F8FA',
+            ink: {
+              900: '#0F172A',
+              700: '#334155',
+              500: '#64748B',
+              400: '#94A3B8',
+            },
+            accent: {
+              navy: '#1E3A5F',
+              cobalt: '#2563EB',
+              emerald: '#059669',
+              amber: '#B45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #F7F8FA;
+      color: #0F172A;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 12px rgba(15, 23, 42, 0.02);
+    }
+
+    .progress-bar-fill {
+      transition: width 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 380ms ease-out both;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans text-ink-900">
+
+  <!-- Top Utility / Executive Masthead -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-6 sm:py-8">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+            Executive AI Maturity Index
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-ink-900 leading-tight">
+            Tojek AI Progress Tracker
+          </h1>
+          <p class="text-sm sm:text-[15px] text-ink-500 leading-relaxed">
+            Evidence-based tracking of real-world capability milestones across the five levels of artificial intelligence—from conversational chatbots to autonomous organizations.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-2.5 shrink-0 pt-0.5">
+          <!-- Last Updated Badge -->
+          <div
+            id="last-updated-badge"
+            class="inline-flex items-center gap-2 rounded-md bg-slate-100 border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700"
+            title="Timestamp of the latest automated daily evidence sync"
+          >
+            <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M10 6v4.25l2.75 1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="text-slate-500">Last Updated:</span>
+            <span id="last-updated-value" class="font-mono text-slate-900 font-medium tabular-nums">Loading...</span>
+          </div>
+
+          <!-- NotebookLM Source Link -->
+          <a
+            id="notebook-source-link"
+            href="https://gemini.google.com/notebook/5ebafb8e-2914-4650-a21e-ef7109d09242"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 text-xs font-medium transition-colors shadow-sm"
+          >
+            <span>Open NotebookLM Source</span>
+            <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7.5 5H15v7.5M15 5L5.5 14.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Key Executive KPI Strip -->
+      <div id="kpi-strip" class="mt-7 pt-6 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">Composite Index</p>
+          <p id="kpi-composite" class="mt-1 text-2xl font-semibold font-mono tabular-nums text-ink-900">--%</p>
+          <p class="text-xs text-slate-500 mt-0.5">Weighted across Levels 1–5</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">Active Frontier</p>
+          <p id="kpi-frontier" class="mt-1 text-2xl font-semibold tracking-tight text-ink-900">--</p>
+          <p id="kpi-frontier-sub" class="text-xs text-slate-500 mt-0.5">Primary capability shift</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">Levels Achieved</p>
+          <p id="kpi-achieved" class="mt-1 text-2xl font-semibold font-mono tabular-nums text-ink-900">-- / 5</p>
+          <p class="text-xs text-slate-500 mt-0.5">At &ge;90% maturity threshold</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">Evidence Logged</p>
+          <p id="kpi-evidence-count" class="mt-1 text-2xl font-semibold font-mono tabular-nums text-ink-900">--</p>
+          <p class="text-xs text-slate-500 mt-0.5">Verified milestone entries</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-10">
+
+    <!-- Error Banner (hidden by default) -->
+    <div id="error-banner" class="hidden surface-card rounded-lg p-5 border-red-200 bg-red-50/70 text-red-900" role="alert">
+      <div class="flex items-start gap-3">
+        <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" />
+          <path d="M10 6.5v4.25M10 13.75h.01" stroke-linecap="round" />
+        </svg>
+        <div class="space-y-1">
+          <h2 class="text-sm font-semibold">Unable to load tracker data</h2>
+          <p id="error-message" class="text-sm text-red-800">Could not fetch <code class="font-mono text-xs bg-red-100 px-1 py-0.5 rounded">data.json</code>. If opening locally, serve the folder via a local HTTP server (e.g., <code class="font-mono text-xs bg-red-100 px-1 py-0.5 rounded">python3 -m http.server</code>).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: 5-Level AI Maturity Scorecard -->
+    <section aria-labelledby="levels-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+        <div>
+          <h2 id="levels-heading" class="text-lg font-semibold tracking-[-0.015em] text-ink-900">
+            5-Level AI Capability Scorecard
+          </h2>
+          <p class="text-sm text-ink-500">
+            Progress benchmarks synthesized from peer-reviewed research, enterprise deployments, and daily grounded web monitoring.
+          </p>
+        </div>
+        <span class="text-xs font-mono text-slate-500 uppercase tracking-wider">Scale: 0–100%</span>
+      </div>
+
+      <div id="levels-container" class="surface-card rounded-xl divide-y divide-slate-200/80 overflow-hidden">
+        <!-- Populated dynamically from data.json -->
+        <div class="p-6 text-sm text-slate-500">Loading maturity levels...</div>
+      </div>
+    </section>
+
+    <!-- Section 2: Latest Daily Evidence Feed -->
+    <section aria-labelledby="evidence-heading">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h2 id="evidence-heading" class="text-lg font-semibold tracking-[-0.015em] text-ink-900">
+            Latest Daily Evidence
+          </h2>
+          <p class="text-sm text-ink-500">
+            Chronological log of verified AI breakthroughs, benchmark shifts, and enterprise deployment signals.
+          </p>
+        </div>
+
+        <!-- Level Filter Controls -->
+        <div id="level-filters" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter evidence by AI level">
+          <button
+            type="button"
+            data-level="all"
+            class="filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white transition-colors"
+          >
+            All
+          </button>
+          <button type="button" data-level="1" class="filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors">L1</button>
+          <button type="button" data-level="2" class="filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors">L2</button>
+          <button type="button" data-level="3" class="filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors">L3</button>
+          <button type="button" data-level="4" class="filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors">L4</button>
+          <button type="button" data-level="5" class="filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors">L5</button>
+        </div>
+      </div>
+
+      <div id="evidence-feed" class="space-y-3">
+        <!-- Populated dynamically from data.json -->
+        <div class="surface-card rounded-xl p-6 text-sm text-slate-500">Loading daily evidence log...</div>
+      </div>
+    </section>
+
+    <!-- Section 3: Methodology & Research Source -->
+    <section aria-labelledby="methodology-heading" class="surface-card rounded-xl p-6 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <h2 id="methodology-heading" class="text-sm font-semibold uppercase tracking-[0.1em] text-slate-700">
+            Research Methodology &amp; Automation
+          </h2>
+          <p class="text-sm text-ink-500 leading-relaxed">
+            Curated by <strong class="font-semibold text-ink-900">Joe Tojek</strong> and anchored to the primary NotebookLM research corpus. Every day at 8:00 AM CST, an automated GitHub Actions pipeline queries Google Search–grounded Gemini analysis for verified AI milestones from the past 24 hours and updates <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">data.json</code>.
+          </p>
+        </div>
+        <a
+          id="footer-notebook-link"
+          href="https://gemini.google.com/notebook/5ebafb8e-2914-4650-a21e-ef7109d09242"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 px-4 py-2 text-xs font-semibold transition-colors shrink-0"
+        >
+          <span>View Full NotebookLM Corpus</span>
+          <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M7.5 5H15v7.5M15 5L5.5 14.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Executive Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Tojek AI Progress Tracker &middot; Open static dashboard powered by GitHub Pages</p>
+      <p id="footer-sync-note" class="font-mono tabular-nums">Daily automated sync at 08:00 CST (14:00 UTC)</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let trackerData = null;
+      let activeFilter = 'all';
+
+      function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        try {
+          const parsed = new URL(url, window.location.href);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (_) {
+          return '';
+        }
+        return '';
+      }
+
+      function formatTimestamp(isoString) {
+        if (!isoString) return 'Unknown';
+        const date = new Date(isoString);
+        if (Number.isNaN(date.getTime())) return isoString;
+        return new Intl.DateTimeFormat('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZoneName: 'short'
+        }).format(date);
+      }
+
+      function formatShortDate(dateString) {
+        if (!dateString) return '';
+        const parts = dateString.split('-');
+        if (parts.length === 3) {
+          const localDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          if (!Number.isNaN(localDate.getTime())) {
+            return new Intl.DateTimeFormat('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric'
+            }).format(localDate);
+          }
+        }
+        return dateString;
+      }
+
+      function getStatusVisuals(status, progress) {
+        const normalized = String(status || '').toLowerCase();
+        if (normalized.includes('achieved') || normalized.includes('complete') || progress >= 98) {
+          return {
+            badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200/80',
+            barClass: 'bg-emerald-600'
+          };
+        }
+        if (normalized.includes('mature') || normalized.includes('near') || progress >= 85) {
+          return {
+            badgeClass: 'bg-teal-50 text-teal-800 border-teal-200/80',
+            barClass: 'bg-teal-600'
+          };
+        }
+        if (normalized.includes('frontier') || normalized.includes('active') || progress >= 55) {
+          return {
+            badgeClass: 'bg-blue-50 text-blue-800 border-blue-200/80',
+            barClass: 'bg-blue-600'
+          };
+        }
+        if (normalized.includes('emerging') || progress >= 25) {
+          return {
+            badgeClass: 'bg-amber-50 text-amber-800 border-amber-200/80',
+            barClass: 'bg-amber-500'
+          };
+        }
+        return {
+          badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+          barClass: 'bg-slate-500'
+        };
+      }
+
+      function renderSummary(data) {
+        const levels = Array.isArray(data.levels) ? data.levels : [];
+        const logs = Array.isArray(data.dailyLog) ? data.dailyLog : [];
+
+        // Last updated badge
+        document.getElementById('last-updated-value').textContent = formatTimestamp(data.lastUpdated);
+
+        // NotebookLM source links
+        const safeNotebookUrl = sanitizeUrl(data.sourceNotebook);
+        if (safeNotebookUrl) {
+          document.getElementById('notebook-source-link').href = safeNotebookUrl;
+          document.getElementById('footer-notebook-link').href = safeNotebookUrl;
+        }
+
+        // Composite Index (simple average of Levels 1–5)
+        const composite = levels.length
+          ? Math.round(levels.reduce((sum, item) => sum + Number(item.progress || 0), 0) / levels.length)
+          : 0;
+        document.getElementById('kpi-composite').textContent = `${composite}%`;
+
+        // Active Frontier (highest level with status containing Frontier/Active, or highest level in 40–89% range)
+        const activeFrontier =
+          levels.find((l) => /frontier|active/i.test(String(l.status || ''))) ||
+          [...levels].reverse().find((l) => Number(l.progress) >= 40 && Number(l.progress) < 90) ||
+          levels[2] ||
+          levels[0];
+
+        if (activeFrontier) {
+          document.getElementById('kpi-frontier').textContent = `L${activeFrontier.level}: ${activeFrontier.name}`;
+          document.getElementById('kpi-frontier-sub').textContent = `${activeFrontier.progress}% — ${activeFrontier.status}`;
+        }
+
+        // Levels Achieved (>= 90%)
+        const achievedCount = levels.filter((l) => Number(l.progress) >= 90).length;
+        document.getElementById('kpi-achieved').textContent = `${achievedCount} / ${levels.length || 5}`;
+
+        // Evidence count
+        document.getElementById('kpi-evidence-count').textContent = String(logs.length);
+      }
+
+      function renderLevels(levels) {
+        const container = document.getElementById('levels-container');
+        if (!Array.isArray(levels) || levels.length === 0) {
+          container.innerHTML = '<div class="p-6 text-sm text-slate-500">No maturity level data available.</div>';
+          return;
+        }
+
+        container.innerHTML = levels
+          .map((item, idx) => {
+            const progress = Math.max(0, Math.min(100, Number(item.progress) || 0));
+            const visuals = getStatusVisuals(item.status, progress);
+            const delayMs = idx * 45;
+
+            return `
+              <article class="p-5 sm:p-6 hover:bg-slate-50/60 transition-colors fade-up" style="animation-delay: ${delayMs}ms">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 mb-3">
+                  <div class="flex items-start sm:items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 font-mono text-xs font-semibold text-slate-700 shrink-0">
+                      L${escapeHtml(item.level)}
+                    </span>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-[15px] font-semibold text-ink-900 leading-snug">
+                          ${escapeHtml(item.name)}
+                        </h3>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border ${visuals.badgeClass}">
+                          ${escapeHtml(item.status)}
+                        </span>
+                      </div>
+                      ${item.subtitle ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.subtitle)}</p>` : ''}
+                    </div>
+                  </div>
+
+                  <div class="flex items-baseline gap-1.5 sm:text-right pl-11 sm:pl-0 shrink-0">
+                    <span class="font-mono text-lg font-semibold tabular-nums text-ink-900">${progress}%</span>
+                  </div>
+                </div>
+
+                <!-- Horizontal Progress Bar -->
+                <div class="pl-0 sm:pl-11 space-y-2.5">
+                  <div
+                    class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70"
+                    role="progressbar"
+                    aria-label="Level ${escapeHtml(item.level)} ${escapeHtml(item.name)} progress"
+                    aria-valuenow="${progress}"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  >
+                    <div
+                      class="progress-bar-fill h-full rounded-full ${visuals.barClass}"
+                      data-target-width="${progress}%"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 text-xs text-ink-700 leading-relaxed">
+                    <p>
+                      <span class="font-semibold text-slate-500 uppercase tracking-wider text-[10px] mr-1.5">Latest Evidence</span>
+                      ${escapeHtml(item.latestEvidence)}
+                    </p>
+                    ${item.lastEvidenceDate ? `<span class="font-mono text-[11px] text-slate-400 shrink-0 tabular-nums">${escapeHtml(formatShortDate(item.lastEvidenceDate))}</span>` : ''}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Trigger smooth progress bar animation on next frame
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            container.querySelectorAll('.progress-bar-fill').forEach((bar) => {
+              bar.style.width = bar.getAttribute('data-target-width');
+            });
+          });
+        });
+      }
+
+      function renderEvidenceFeed(dailyLog) {
+        const container = document.getElementById('evidence-feed');
+        const entries = Array.isArray(dailyLog) ? dailyLog : [];
+        const filtered = activeFilter === 'all'
+          ? entries
+          : entries.filter((entry) => String(entry.level) === String(activeFilter));
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="surface-card rounded-xl p-6 text-sm text-slate-500 text-center">
+              No daily evidence items logged yet for this filter.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((entry, idx) => {
+            const safeUrl = sanitizeUrl(entry.sourceUrl);
+            const levelLabel = entry.levelName
+              ? `L${entry.level} · ${entry.levelName}`
+              : `Level ${entry.level}`;
+
+            return `
+              <article class="surface-card rounded-xl p-5 hover:border-slate-300 transition-colors fade-up" style="animation-delay: ${idx * 35}ms">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <time datetime="${escapeHtml(entry.date)}" class="font-mono text-xs font-medium text-slate-500 tabular-nums">
+                      ${escapeHtml(formatShortDate(entry.date))}
+                    </time>
+                    <span class="text-slate-300" aria-hidden="true">&bull;</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700">
+                      ${escapeHtml(levelLabel)}
+                    </span>
+                    ${entry.impact ? `
+                      <span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 border border-blue-200/70 text-[11px] font-medium text-blue-800">
+                        ${escapeHtml(entry.impact)}
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  ${safeUrl ? `
+                    <a
+                      href="${escapeHtml(safeUrl)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-blue-700 transition-colors"
+                    >
+                      <span>${escapeHtml(entry.sourceTitle || 'View Source')}</span>
+                      <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M7.5 5H15v7.5M15 5L5.5 14.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </a>
+                  ` : (entry.sourceTitle ? `<span class="text-xs text-slate-500">${escapeHtml(entry.sourceTitle)}</span>` : '')}
+                </div>
+
+                <h3 class="text-[15px] font-semibold text-ink-900 leading-snug">
+                  ${escapeHtml(entry.title)}
+                </h3>
+                <p class="mt-1.5 text-sm text-ink-500 leading-relaxed">
+                  ${escapeHtml(entry.summary)}
+                </p>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function setupFilters() {
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.getAttribute('data-level') || 'all';
+            buttons.forEach((b) => {
+              const isSelected = b === btn;
+              b.className = isSelected
+                ? 'filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white transition-colors'
+                : 'filter-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors';
+            });
+            if (trackerData) {
+              renderEvidenceFeed(trackerData.dailyLog);
+            }
+          });
+        });
+      }
+
+      async function initDashboard() {
+        setupFilters();
+        try {
+          const response = await fetch('./data.json', { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status} ${response.statusText}`);
+          }
+          trackerData = await response.json();
+          renderSummary(trackerData);
+          renderLevels(trackerData.levels);
+          renderEvidenceFeed(trackerData.dailyLog);
+        } catch (err) {
+          console.error('Failed to load data.json:', err);
+          const banner = document.getElementById('error-banner');
+          const msg = document.getElementById('error-message');
+          banner.classList.remove('hidden');
+          msg.textContent = `Could not load data.json (${err.message}). If opening this file directly from disk, run a local HTTP server such as "python3 -m http.server 8000" to preview.`;
+          document.getElementById('last-updated-value').textContent = 'Unavailable';
+          document.getElementById('levels-container').innerHTML =
+            '<div class="p-6 text-sm text-slate-500">Data unavailable.</div>';
+          document.getElementById('evidence-feed').innerHTML =
+            '<div class="surface-card rounded-xl p-6 text-sm text-slate-500">Evidence feed unavailable.</div>';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', initDashboard);
+    })();
+  </script>
+</body>
+</html>
